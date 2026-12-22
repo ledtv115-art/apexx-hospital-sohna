@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-white text-slate-dark font-sans overflow-x-hidden;
+  }
+
+  h1,
+  h2 {
+    @apply font-heading text-navy tracking-tight;
+  }
+
+  h3,
+  h4 {
+    @apply font-secondary text-navy;
+  }
+
+  button,
+  .btn-text {
+    @apply font-secondary;
+  }
+}
+
+@layer components {
+  .container-hospital {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-6 lg:px-8;
+  }
+
+  .section-padding {
+    @apply py-16 sm:py-20 lg:py-24;
+  }
+
+  .eyebrow-label {
+    @apply inline-flex items-center gap-2 rounded-full bg-mint px-3.5 py-1.5 text-xs font-secondary font-semibold uppercase tracking-[0.12em] text-teal-deep;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-teal-medical px-6 py-3.5 font-secondary text-sm font-semibold tracking-wide text-white shadow-soft transition-all duration-200 hover:bg-teal-deep hover:shadow-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-medical focus-visible:ring-offset-2 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-navy/15 bg-white px-6 py-3.5 font-secondary text-sm font-semibold tracking-wide text-navy shadow-sm transition-all duration-200 hover:border-navy hover:bg-ice focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 active:scale-[0.98];
+  }
+
+  .btn-navy {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy px-6 py-3.5 font-secondary text-sm font-semibold tracking-wide text-white shadow-soft transition-all duration-200 hover:bg-navy-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-navy focus-visible:ring-offset-2 active:scale-[0.98];
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-navy/5 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:shadow-elevated;
+  }
+}
+
+/* Subtle pulsing ring for floating WhatsApp CTA */
+@keyframes wa-pulse {
+  0% {
+    transform: scale(1);
+    opacity: 0.65;
+  }
+  70% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.wa-pulse-ring {
+  animation: wa-pulse 2.4s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wa-pulse-ring {
+    animation: none;
+    display: none;
+  }
+}
